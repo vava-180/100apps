@@ -27,16 +27,16 @@ IT初心者が、100日間で100個のアプリを作る記録です。
 ### フェーズ1：ブラウザツール（Day 1–20）― HTML / CSS / JavaScript
 | Day | アプリ | 状態 | デモ |
 |----:|--------|:----:|:----:|
-| 001 | 文字数カウンター | ✅ | – |
-| 002 | 全角↔半角変換 | ⬜ | – |
-| 003 | テキスト整形ツール | ⬜ | – |
-| 004 | 西暦↔和暦＆営業日計算 | ⬜ | – |
-| 005 | 議事録ジェネレータ | ⬜ | – |
-| 006 | 表→Markdown / HTML変換 | ⬜ | – |
-| 007 | CSV→表プレビュー＆印刷 | ⬜ | – |
-| 008 | 簡易見積書ジェネレータ | ⬜ | – |
-| 009 | QRコード生成 | ⬜ | – |
-| 010 | 画像リサイズ・圧縮 | ⬜ | – |
+| 001 | 文字数カウンター | ✅ | [開く](day001-character-counter/index.html) |
+| 002 | 全角↔半角変換 | ✅ | [開く](day002-zenkaku-hankaku/index.html) |
+| 003 | テキスト整形ツール | ✅ | [開く](day003-text-formatter/index.html) |
+| 004 | 西暦↔和暦＆営業日計算 | ✅ | [開く](day004-wareki-calendar/index.html) |
+| 005 | 議事録ジェネレータ | ✅ | [開く](day005-minutes-generator/index.html) |
+| 006 | 表→Markdown / HTML変換 | ✅ | [開く](day006-table-converter/index.html) |
+| 007 | CSV→表プレビュー＆印刷 | ✅ | [開く](day007-csv-preview/index.html) |
+| 008 | 簡易見積書ジェネレータ | ✅ | [開く](day008-estimate-generator/index.html) |
+| 009 | QRコード生成 | ✅ | [開く](day009-qr-code/index.html) |
+| 010 | 画像リサイズ・圧縮 | ✅ | [開く](day010-image-resize/index.html) |
 | 011–020 | （これから決定） | ⬜ | – |
 
 ### フェーズ2：Python実務ツール（Day 21–40）
