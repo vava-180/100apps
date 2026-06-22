@@ -52,8 +52,12 @@ IT初心者が、100日間で100個のアプリを作る記録です。
 | Day | アプリ | 状態 | コード |
 |----:|--------|:----:|:----:|
 | 021 | ファイル一括リネーム | ✅ | [rename.py](day021-batch-rename/rename.py) |
+| 022 | 複数CSV結合 | ✅ | [merge.py](day022-csv-merge/merge.py) |
+| 023 | PDF結合・分割 | ✅ | [pdf_tool.py](day023-pdf-tool/pdf_tool.py) |
+| 024 | フォルダ自動仕分け | ✅ | [organize.py](day024-file-organizer/organize.py) |
+| 025 | 重複ファイル検出 | ✅ | [find_dup.py](day025-duplicate-finder/find_dup.py) |
 
-複数Excel/CSV結合、PDFまとめ処理 などを順次追加予定。
+Day 026 以降も順次追加予定。
 
 ### フェーズ3：VBA / Office自動化（Day 41–65）
 Excel→PowerPoint自動貼り付け、Outlook一括下書き、書類の差し込み量産 など
