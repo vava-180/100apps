@@ -50,4 +50,4 @@ Excel→PowerPoint自動貼り付け、Outlook一括下書き、書類の差し�
 ### フェーズ5：集大成アプリ（Day 91–100）
 
 ## 🔗 リンク
-- note: （ここにマガジンのURLを貼る）
+- note: （https://note.com/psy_koh_2030/m/md45971413572）
