@@ -38,15 +38,15 @@ IT初心者が、100日間で100個のアプリを作る記録です。
 | 009 | QRコード生成 | ✅ | [開く](day009-qr-code/index.html) |
 | 010 | 画像リサイズ・圧縮 | ✅ | [開く](day010-image-resize/index.html) |
 | 011 | パスワード生成ツール | ✅ | [開く](day011-password-generator/index.html) |
-| 012 | 単位換算ツール | ⬜ | – |
-| 013 | カラーピッカー＆パレット | ⬜ | – |
-| 014 | 割り勘計算機 | ⬜ | – |
-| 015 | ストップウォッチ＆タイマー | ⬜ | – |
-| 016 | Markdownプレビュー | ⬜ | – |
-| 017 | ガントチャート作成 | ⬜ | – |
-| 018 | TODOリスト（保存対応） | ⬜ | – |
-| 019 | ポモドーロタイマー | ⬜ | – |
-| 020 | おみくじ／抽選ツール | ⬜ | – |
+| 012 | 単位換算ツール | ✅ | [開く](day012-unit-converter/index.html) |
+| 013 | カラーピッカー＆パレット | ✅ | [開く](day013-color-picker/index.html) |
+| 014 | 割り勘計算機 | ✅ | [開く](day014-warikan/index.html) |
+| 015 | ストップウォッチ＆タイマー | ✅ | [開く](day015-stopwatch-timer/index.html) |
+| 016 | Markdownプレビュー | ✅ | [開く](day016-markdown-preview/index.html) |
+| 017 | ガントチャート作成 | ✅ | [開く](day017-gantt-chart/index.html) |
+| 018 | TODOリスト（保存対応） | ✅ | [開く](day018-todo-list/index.html) |
+| 019 | ポモドーロタイマー | ✅ | [開く](day019-pomodoro/index.html) |
+| 020 | おみくじ／抽選ツール | ✅ | [開く](day020-lottery/index.html) |
 
 ### フェーズ2：Python実務ツール（Day 21–40）
 ファイル一括リネーム、複数Excel/CSV結合、PDFまとめ処理 など
