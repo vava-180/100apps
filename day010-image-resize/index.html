@@ -186,6 +186,18 @@
     return (b / 1024 / 1024).toFixed(2) + ' MB';
   }
 
+  // 設定（サイズ・形式・画質）が変わったら、前回の変換結果を無効にする
+  // ※ 表示と実際に保存される画像がズレるのを防ぐため
+  function invalidateOutput() {
+    if (!outputBlob) return;
+    outputBlob = null;
+    document.getElementById('afterImg').src = '';
+    document.getElementById('afterSize').textContent = '設定が変わりました。もう一度「変換する」を押してください';
+    document.getElementById('reduceBadge').style.display = 'none';
+  }
+  [widthEl, heightEl, qualityEl].forEach(el => el.addEventListener('input', invalidateOutput));
+  [formatEl, keepRatio].forEach(el => el.addEventListener('change', invalidateOutput));
+
   // 縦横比を保ったまま、片方の入力にもう片方を合わせる
   widthEl.addEventListener('input', () => {
     if (keepRatio.checked && originalImage) {

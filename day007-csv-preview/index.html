@@ -95,6 +95,7 @@
   let rows = [];          // 全データ（見出しを含む二次元配列）
   let sortCol = -1;       // 並べ替え中の列
   let sortAsc = true;     // 昇順かどうか
+  let csvWarning = '';    // 読み込み時の注意メッセージ（引用符の閉じ忘れなど）
 
   // CSVテキストを二次元配列に分解する（ダブルクォート対応の簡易パーサ）
   function parseCsv(text) {
@@ -109,7 +110,7 @@
           else inQuotes = false;
         } else field += c;
       } else {
-        if (c === '"') inQuotes = true;
+        if (c === '"' && field === '') inQuotes = true; // 引用はセルの先頭だけ有効
         else if (c === ',') { row.push(field); field = ''; }
         else if (c === '\n') { row.push(field); result.push(row); row = []; field = ''; }
         else field += c;
@@ -117,6 +118,8 @@
     }
     // 最後のフィールド・行を取りこぼさないように追加
     if (field !== '' || row.length > 0) { row.push(field); result.push(row); }
+    // 引用符（"）が閉じられないまま終わった場合は注意を出す
+    csvWarning = inQuotes ? '引用符（"）が閉じられていません。表示が崩れている可能性があります。' : '';
     return result.filter(r => r.some(c => c !== ''));
   }
 
@@ -156,7 +159,8 @@
     html += '</tbody></table>';
     host.innerHTML = html;
 
-    document.getElementById('meta').textContent = `${header.length}列 × ${body.length}行${q ? '（検索でしぼり込み中）' : ''}`;
+    document.getElementById('meta').textContent =
+      `${header.length}列 × ${body.length}行${q ? '（検索でしぼり込み中）' : ''}${csvWarning ? ' ／ ⚠ ' + csvWarning : ''}`;
 
     // 見出しクリックで並べ替え
     host.querySelectorAll('th').forEach(th => {

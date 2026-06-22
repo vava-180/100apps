@@ -157,10 +157,11 @@
     const b = document.getElementById('dateB').value;
     const out = document.getElementById('diffOut');
     if (!a || !b) { out.textContent = '2つの日付を入力してください'; return; }
-    const da = new Date(a + 'T00:00:00');
-    const db = new Date(b + 'T00:00:00');
+    // 夏時間（サマータイム）の影響を受けないように、UTCの日付値で差を取る
+    const [ay, am, ad] = a.split('-').map(Number);
+    const [by, bm, bd] = b.split('-').map(Number);
     // ミリ秒の差を「1日 = 86400000ミリ秒」で割る
-    const diff = Math.round((db - da) / 86400000);
+    const diff = Math.round((Date.UTC(by, bm - 1, bd) - Date.UTC(ay, am - 1, ad)) / 86400000);
     out.innerHTML = `${Math.abs(diff)} 日<small>${diff === 0 ? '同じ日' : (diff > 0 ? 'AよりBが後' : 'AよりBが前')}</small>`;
   }
   document.getElementById('dateA').addEventListener('change', updateDiff);

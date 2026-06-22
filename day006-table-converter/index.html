@@ -109,7 +109,28 @@
     } else if (delim === '\\t') {
       delim = '\t';
     }
-    return rows.map(r => r.split(delim).map(c => c.trim()));
+    return rows.map(r => splitLine(r, delim));
+  }
+
+  // 1行を区切り文字で分解する（"…" で囲まれた中の区切り文字は無視する）
+  function splitLine(line, delim) {
+    const out = [];
+    let field = '', inQuotes = false;
+    for (let i = 0; i < line.length; i++) {
+      const c = line[i];
+      if (inQuotes) {
+        if (c === '"') {
+          if (line[i + 1] === '"') { field += '"'; i++; } // "" はダブルクォート1個
+          else inQuotes = false;
+        } else field += c;
+      } else {
+        if (c === '"' && field === '') inQuotes = true; // 引用はセルの先頭だけ有効
+        else if (c === delim) { out.push(field); field = ''; }
+        else field += c;
+      }
+    }
+    out.push(field);
+    return out.map(c => c.trim());
   }
 
   // HTMLの特殊文字（< > &）を安全な表記に置き換える
@@ -124,7 +145,7 @@
     const pad = r => { const a = r.slice(); while (a.length < cols) a.push(''); return a; };
     const head = hasHeader.checked ? pad(data[0]) : Array(cols).fill('');
     const bodyStart = hasHeader.checked ? 1 : 0;
-    let md = '| ' + head.join(' | ') + ' |\n';
+    let md = '| ' + head.map(c => c.replace(/\|/g, '\\|')).join(' | ') + ' |\n';
     md += '| ' + Array(cols).fill('---').join(' | ') + ' |\n';
     for (let i = bodyStart; i < data.length; i++) {
       md += '| ' + pad(data[i]).map(c => c.replace(/\|/g, '\\|')).join(' | ') + ' |\n';
