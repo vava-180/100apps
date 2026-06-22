@@ -49,7 +49,11 @@ IT初心者が、100日間で100個のアプリを作る記録です。
 | 020 | おみくじ／抽選ツール | ✅ | [開く](day020-lottery/index.html) |
 
 ### フェーズ2：Python実務ツール（Day 21–40）
-ファイル一括リネーム、複数Excel/CSV結合、PDFまとめ処理 など
+| Day | アプリ | 状態 | コード |
+|----:|--------|:----:|:----:|
+| 021 | ファイル一括リネーム | ✅ | [rename.py](day021-batch-rename/rename.py) |
+
+複数Excel/CSV結合、PDFまとめ処理 などを順次追加予定。
 
 ### フェーズ3：VBA / Office自動化（Day 41–65）
 Excel→PowerPoint自動貼り付け、Outlook一括下書き、書類の差し込み量産 など
