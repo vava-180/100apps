@@ -56,8 +56,12 @@ IT初心者が、100日間で100個のアプリを作る記録です。
 | 023 | PDF結合・分割 | ✅ | [pdf_tool.py](day023-pdf-tool/pdf_tool.py) |
 | 024 | フォルダ自動仕分け | ✅ | [organize.py](day024-file-organizer/organize.py) |
 | 025 | 重複ファイル検出 | ✅ | [find_dup.py](day025-duplicate-finder/find_dup.py) |
+| 026 | Excel「NG箇所」検出＆一覧化 | ✅ | [ng_finder.py](day026-excel-ng-finder/ng_finder.py) |
+| 027 | テキスト一括置換 | ✅ | [replace_text.py](day027-text-replace/replace_text.py) |
+| 028 | フォルダ内 横断検索 | ✅ | [search.py](day028-folder-search/search.py) |
+| 029 | 文字コード一括変換 | ✅ | [convert_encoding.py](day029-encoding-convert/convert_encoding.py) |
 
-Day 026 以降も順次追加予定。
+Day 030 以降も順次追加予定。
 
 ### フェーズ3：VBA / Office自動化（Day 41–65）
 Excel→PowerPoint自動貼り付け、Outlook一括下書き、書類の差し込み量産 など
