@@ -1,0 +1,196 @@
+note 削除対象リスト（壊れた下書き）
+========================================
+条件: 下書き状態 かつ 『作成用プロンプト』が無い記事
+これらを削除し、新しいインポートで作り直します。
+※ Day8〜11 は良い版（公開/下書き）が別にあるので、下記の壊れた版だけ消してください。
+
+合計 94 件
+
+Day008  https://note.com/psy_koh_2030/n/n8c8daaa56f8c
+        1日1アプリ。100日チャレンジやってみる。-day008　簡易見積書ジェネレータ
+Day009  https://note.com/psy_koh_2030/n/nb33d902204ae
+        1日1アプリ。100日チャレンジやってみる。-day009　QRコード生成
+Day010  https://note.com/psy_koh_2030/n/n85b507bd9ee0
+        1日1アプリ。100日チャレンジやってみる。-day010　画像リサイズ・圧縮
+Day011  https://note.com/psy_koh_2030/n/n25d77b90aa84
+        1日1アプリ。100日チャレンジやってみる。-day011　パスワード生成ツール
+Day012  https://note.com/psy_koh_2030/n/nf0fcfdaf82c1
+        1日1アプリ。100日チャレンジやってみる。-day012　単位換算ツール
+Day013  https://note.com/psy_koh_2030/n/n74b9952d3ff2
+        1日1アプリ。100日チャレンジやってみる。-day013　カラーピッカー＆パレット
+Day014  https://note.com/psy_koh_2030/n/n22f68eed6810
+        1日1アプリ。100日チャレンジやってみる。-day014　割り勘計算機
+Day015  https://note.com/psy_koh_2030/n/ne827536fec8c
+        1日1アプリ。100日チャレンジやってみる。-day015　ストップウォッチ＆タイマー
+Day016  https://note.com/psy_koh_2030/n/nf899b12411e7
+        1日1アプリ。100日チャレンジやってみる。-day016　Markdownプレビュー
+Day017  https://note.com/psy_koh_2030/n/n2a07fb849629
+        1日1アプリ。100日チャレンジやってみる。-day017　ガントチャート作成
+Day018  https://note.com/psy_koh_2030/n/n23b224b3e39e
+        1日1アプリ。100日チャレンジやってみる。-day018　TODOリスト
+Day019  https://note.com/psy_koh_2030/n/n3de9ce7e9a5e
+        1日1アプリ。100日チャレンジやってみる。-day019　ポモドーロタイマー
+Day020  https://note.com/psy_koh_2030/n/n4504dc619539
+        1日1アプリ。100日チャレンジやってみる。-day020　おみくじ／抽選ツール
+Day021  https://note.com/psy_koh_2030/n/n4f3f25c5e580
+        1日1アプリ。100日チャレンジやってみる。-day021　ファイル一括リネームツール
+Day022  https://note.com/psy_koh_2030/n/nc327c03d1b1c
+        1日1アプリ。100日チャレンジやってみる。-day022　複数CSV結合ツール
+Day023  https://note.com/psy_koh_2030/n/nf8073002d6a5
+        1日1アプリ。100日チャレンジやってみる。-day023　PDF結合・分割ツール
+Day024  https://note.com/psy_koh_2030/n/nf8c60aa1be14
+        1日1アプリ。100日チャレンジやってみる。-day024　フォルダ自動仕分けツール
+Day025  https://note.com/psy_koh_2030/n/n3901d7f54993
+        1日1アプリ。100日チャレンジやってみる。-day025　重複ファイル検出ツール
+Day026  https://note.com/psy_koh_2030/n/n534da711b9db
+        1日1アプリ。100日チャレンジやってみる。-day026　Excel「NG箇所」検出＆一覧化ツール
+Day027  https://note.com/psy_koh_2030/n/n43abadcf352d
+        1日1アプリ。100日チャレンジやってみる。-day027　テキスト一括置換ツール
+Day028  https://note.com/psy_koh_2030/n/nae2f03927bfe
+        1日1アプリ。100日チャレンジやってみる。-day028　フォルダ内 横断検索ツール
+Day029  https://note.com/psy_koh_2030/n/n0dd42e86c6d4
+        1日1アプリ。100日チャレンジやってみる。-day029　文字コード一括変換ツール
+Day030  https://note.com/psy_koh_2030/n/na11793c57af9
+        1日1アプリ。100日チャレンジやってみる。-day030　CSV集計・ピボットツール
+Day031  https://note.com/psy_koh_2030/n/n5f9f92d9b146
+        1日1アプリ。100日チャレンジやってみる。-day031　CSV 列の抽出・絞り込みツール
+Day032  https://note.com/psy_koh_2030/n/n0677004f3498
+        1日1アプリ。100日チャレンジやってみる。-day032　フォルダ容量レポートツール
+Day033  https://note.com/psy_koh_2030/n/n1e392634456b
+        1日1アプリ。100日チャレンジやってみる。-day033　フォルダ台帳CSV出力ツール
+Day034  https://note.com/psy_koh_2030/n/nb4d84b35668a
+        1日1アプリ。100日チャレンジやってみる。-day034　2ファイル差分比較ツール
+Day035  https://note.com/psy_koh_2030/n/n1eece20c1d20
+        1日1アプリ。100日チャレンジやってみる。-day035　日報・議事録テンプレ自動生成ツール
+Day036  https://note.com/psy_koh_2030/n/nc4a1da8975ca
+        1日1アプリ。100日チャレンジやってみる。-day036　ZIP一括 圧縮・解凍ツール
+Day037  https://note.com/psy_koh_2030/n/n0e994d15e1b7
+        1日1アプリ。100日チャレンジやってみる。-day037　差し込みテキスト量産ツール
+Day038  https://note.com/psy_koh_2030/n/n12c4ac5ada11
+        1日1アプリ。100日チャレンジやってみる。-day038　PDFテキスト抽出ツール
+Day039  https://note.com/psy_koh_2030/n/n13e3d6c42c65
+        1日1アプリ。100日チャレンジやってみる。-day039　複数Excel→1ブック集約ツール
+Day040  https://note.com/psy_koh_2030/n/n8b9cc357c2b9
+        1日1アプリ。100日チャレンジやってみる。-day040　ファイル一括 文字数・行数統計ツール
+Day041  https://note.com/psy_koh_2030/n/n8fd79b235b65
+        1日1アプリ。100日チャレンジやってみる。-day041　名簿からシート一括作成
+Day042  https://note.com/psy_koh_2030/n/nc44c3a963cb0
+        1日1アプリ。100日チャレンジやってみる。-day042　複数ブック集約マクロ
+Day043  https://note.com/psy_koh_2030/n/nae6a92add503
+        1日1アプリ。100日チャレンジやってみる。-day043　重複行のハイライト／削除
+Day044  https://note.com/psy_koh_2030/n/n87cff7fb3616
+        1日1アプリ。100日チャレンジやってみる。-day044　セル文字の一括整形
+Day045  https://note.com/psy_koh_2030/n/nd595b06d6893
+        1日1アプリ。100日チャレンジやってみる。-day045　ふりがな自動付与
+Day046  https://note.com/psy_koh_2030/n/nf803b0dff749
+        1日1アプリ。100日チャレンジやってみる。-day046　住所分割（都道府県／市区町村以降）
+Day047  https://note.com/psy_koh_2030/n/nbfc98f3c2809
+        1日1アプリ。100日チャレンジやってみる。-day047　勤怠集計マクロ
+Day048  https://note.com/psy_koh_2030/n/nc23d5d811cf3
+        1日1アプリ。100日チャレンジやってみる。-day048　請求書テンプレ一括出力
+Day049  https://note.com/psy_koh_2030/n/n1c96435a5899
+        1日1アプリ。100日チャレンジやってみる。-day049　グラフ一括作成
+Day050  https://note.com/psy_koh_2030/n/n5f603560e20a
+        1日1アプリ。100日チャレンジやってみる。-day050　印刷範囲・ページ設定の一括適用
+Day051  https://note.com/psy_koh_2030/n/nd832ea53cac5
+        1日1アプリ。100日チャレンジやってみる。-day051　不要シート・空白行の一括削除
+Day052  https://note.com/psy_koh_2030/n/ncc34ff9d883e
+        1日1アプリ。100日チャレンジやってみる。-day052　ブック内ハイパーリンク目次
+Day053  https://note.com/psy_koh_2030/n/n16634abd8a20
+        1日1アプリ。100日チャレンジやってみる。-day053　CSV取り込み整形マクロ
+Day054  https://note.com/psy_koh_2030/n/n1730c0ab20ea
+        1日1アプリ。100日チャレンジやってみる。-day054　条件付き書式の一括設定
+Day055  https://note.com/psy_koh_2030/n/na4c90ab4b654
+        1日1アプリ。100日チャレンジやってみる。-day055　カレンダー自動生成
+Day056  https://note.com/psy_koh_2030/n/n25b2f9750701
+        1日1アプリ。100日チャレンジやってみる。-day056　表をPowerPointスライドへ自動転記
+Day057  https://note.com/psy_koh_2030/n/n3b53b9e52a31
+        1日1アプリ。100日チャレンジやってみる。-day057　PowerPoint 目次スライド自動生成
+Day058  https://note.com/psy_koh_2030/n/nff1585abd187
+        1日1アプリ。100日チャレンジやってみる。-day058　全スライドのフォント統一
+Day059  https://note.com/psy_koh_2030/n/nf6613826380c
+        1日1アプリ。100日チャレンジやってみる。-day059　画像を一括でスライド化
+Day060  https://note.com/psy_koh_2030/n/nbbeb43b1f07c
+        1日1アプリ。100日チャレンジやってみる。-day060　スライドの文字を一括差し替え
+Day061  https://note.com/psy_koh_2030/n/neda65f1b549f
+        1日1アプリ。100日チャレンジやってみる。-day061　スライド内容をMarkdownに書き出し
+Day062  https://note.com/psy_koh_2030/n/n8c5892261ced
+        1日1アプリ。100日チャレンジやってみる。-day062　Outlook 一斉メール下書き作成（差し込み）
+Day063  https://note.com/psy_koh_2030/n/n901fef45f698
+        1日1アプリ。100日チャレンジやってみる。-day063　受信メール一覧をExcelに書き出し
+Day064  https://note.com/psy_koh_2030/n/n9b9cd51191cc
+        1日1アプリ。100日チャレンジやってみる。-day064　添付ファイル一括保存
+Day065  https://note.com/psy_koh_2030/n/n311b6f7a1d85
+        1日1アプリ。100日チャレンジやってみる。-day065　定型メールのテンプレ送信補助
+Day066  https://note.com/psy_koh_2030/n/n65d497ba65f8
+        1日1アプリ。100日チャレンジやってみる。-day066　カウンター
+Day067  https://note.com/psy_koh_2030/n/n6c7bcf8a6666
+        1日1アプリ。100日チャレンジやってみる。-day067　メモ帳
+Day068  https://note.com/psy_koh_2030/n/n60d1b2988a23
+        1日1アプリ。100日チャレンジやってみる。-day068　ToDoアプリ
+Day069  https://note.com/psy_koh_2030/n/n7187c9a76d17
+        1日1アプリ。100日チャレンジやってみる。-day069　買い物リスト
+Day070  https://note.com/psy_koh_2030/n/n745d2b6ee497
+        1日1アプリ。100日チャレンジやってみる。-day070　家計簿
+Day071  https://note.com/psy_koh_2030/n/n10285d555b0a
+        1日1アプリ。100日チャレンジやってみる。-day071　体重記録
+Day072  https://note.com/psy_koh_2030/n/n28f9ce48c4b9
+        1日1アプリ。100日チャレンジやってみる。-day072　習慣トラッカー
+Day073  https://note.com/psy_koh_2030/n/n80c03e993fb0
+        1日1アプリ。100日チャレンジやってみる。-day073　ストップウォッチ
+Day074  https://note.com/psy_koh_2030/n/n71e61a9908c9
+        1日1アプリ。100日チャレンジやってみる。-day074　ポモドーロタイマー
+Day075  https://note.com/psy_koh_2030/n/nb75dcabc7c70
+        1日1アプリ。100日チャレンジやってみる。-day075　BMI計算
+Day076  https://note.com/psy_koh_2030/n/n9523739abdd6
+        1日1アプリ。100日チャレンジやってみる。-day076　割り勘
+Day077  https://note.com/psy_koh_2030/n/n89da461495bb
+        1日1アプリ。100日チャレンジやってみる。-day077　チップ計算
+Day078  https://note.com/psy_koh_2030/n/n999ef3c84373
+        1日1アプリ。100日チャレンジやってみる。-day078　単位変換（長さ）
+Day079  https://note.com/psy_koh_2030/n/nea126d2809e9
+        1日1アプリ。100日チャレンジやってみる。-day079　為替計算
+Day080  https://note.com/psy_koh_2030/n/nfaba7add2bdc
+        1日1アプリ。100日チャレンジやってみる。-day080　パスワード生成
+Day081  https://note.com/psy_koh_2030/n/n6811f9bb684c
+        1日1アプリ。100日チャレンジやってみる。-day081　QRコード表示
+Day082  https://note.com/psy_koh_2030/n/ne00186f998a6
+        1日1アプリ。100日チャレンジやってみる。-day082　カラーピッカー
+Day083  https://note.com/psy_koh_2030/n/ndc76a475e473
+        1日1アプリ。100日チャレンジやってみる。-day083　おみくじ
+Day084  https://note.com/psy_koh_2030/n/n932a8f910fd8
+        1日1アプリ。100日チャレンジやってみる。-day084　サイコロ
+Day085  https://note.com/psy_koh_2030/n/n6132795f3afa
+        1日1アプリ。100日チャレンジやってみる。-day085　抽選・ガチャ
+Day086  https://note.com/psy_koh_2030/n/na2f82a7f1c8f
+        1日1アプリ。100日チャレンジやってみる。-day086　名言表示
+Day087  https://note.com/psy_koh_2030/n/n36d6110e42d3
+        1日1アプリ。100日チャレンジやってみる。-day087　単語帳（フラッシュカード）
+Day088  https://note.com/psy_koh_2030/n/n5364af6d5ec1
+        1日1アプリ。100日チャレンジやってみる。-day088　日記
+Day089  https://note.com/psy_koh_2030/n/n4623ef0b91d8
+        1日1アプリ。100日チャレンジやってみる。-day089　多言語あいさつ
+Day090  https://note.com/psy_koh_2030/n/na1a1b108803a
+        1日1アプリ。100日チャレンジやってみる。-day090　ミニ電卓
+Day091  https://note.com/psy_koh_2030/n/n8f762da94bf2
+        1日1アプリ。100日チャレンジやってみる。-day091　数当てゲーム
+Day092  https://note.com/psy_koh_2030/n/ne614e3e7d6a8
+        1日1アプリ。100日チャレンジやってみる。-day092　タイピング練習
+Day093  https://note.com/psy_koh_2030/n/n4423389c4b45
+        1日1アプリ。100日チャレンジやってみる。-day093　画像加工ツール（Python   Pillow）
+Day094  https://note.com/psy_koh_2030/n/n8a1a531c388f
+        1日1アプリ。100日チャレンジやってみる。-day094　Markdown → HTML 変換
+Day095  https://note.com/psy_koh_2030/n/n89c4719e5a27
+        1日1アプリ。100日チャレンジやってみる。-day095　簡易メモ帳API（Python   FastAPI・ローカル）
+Day096  https://note.com/psy_koh_2030/n/nac54791f92c6
+        1日1アプリ。100日チャレンジやってみる。-day096　ポートフォリオサイト
+Day097  https://note.com/psy_koh_2030/n/nda3ab9c73f96
+        1日1アプリ。100日チャレンジやってみる。-day097　100apps 記録サイト（一覧自動生成）
+Day098  https://note.com/psy_koh_2030/n/n1698e58ac2dc
+        1日1アプリ。100日チャレンジやってみる。-day098　ミニ機械学習デモ（線形回帰）
+Day099  https://note.com/psy_koh_2030/n/n638ae4e7a8a4
+        1日1アプリ。100日チャレンジやってみる。-day099　まとめツール（便利ツール集）
+Day100  https://note.com/psy_koh_2030/n/ne4c52dec4560
+        1日1アプリ。100日チャレンジやってみる。-day100　総集編アプリ（チャレンジの集大成）
+Day101  https://note.com/psy_koh_2030/n/n535ae74976c2
+        1日1アプリ。100日チャレンジやってみる。-day101　アプリハブ（スマホアプリ集約・非表示機能つき）
