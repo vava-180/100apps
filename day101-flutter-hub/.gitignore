@@ -4,3 +4,7 @@
 .flutter-plugins-dependencies
 build/
 pubspec.lock
+
+# IDE / エディタの設定（コミットしない）
+.idea/
+*.iml

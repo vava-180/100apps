@@ -3,11 +3,46 @@
 // 非表示の設定は端末に保存されます（shared_preferences・ネット通信なし）。
 
 import 'dart:async';
+import 'dart:convert';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:qr_flutter/qr_flutter.dart';
+
+// 端末にデータを保存・読み込みする小さなヘルパー（JSON文字列で保存）
+class Store {
+  static Future<List<dynamic>> loadList(String key) async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(key);
+    if (raw == null) return [];
+    try {
+      final decoded = jsonDecode(raw);
+      return decoded is List ? decoded : [];
+    } catch (_) {
+      return []; // 壊れていたら空で始める
+    }
+  }
+
+  static Future<void> saveList(String key, List<dynamic> data) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(key, jsonEncode(data));
+  }
+}
+
+// 保存データの要素を安全にMapへ変換する（Map以外や壊れた要素はnullにして読み飛ばす）
+Map<String, dynamic>? _asMap(dynamic value) {
+  if (value is! Map) return null;
+  return Map<String, dynamic>.from(value);
+}
+
+// 保存値を安全に取り出す（型が違っても例外にせず既定値を返す）
+String _str(dynamic v) => v is String ? v : '';
+bool _bool(dynamic v) => v is bool ? v : false;
+int _int(dynamic v) =>
+    v is num ? v.toInt() : (v is String ? (int.tryParse(v) ?? 0) : 0);
+double _dbl(dynamic v) =>
+    v is num ? v.toDouble() : (v is String ? (double.tryParse(v) ?? 0) : 0);
 
 void main() {
   runApp(const HubApp());
@@ -30,43 +65,43 @@ class HubApp extends StatelessWidget {
   }
 }
 
-// 1つのミニアプリの情報（番号・名前・絵文字・色・画面の作り方）
+// 1つのミニアプリの情報（番号・名前・アイコン・色・画面の作り方）
 class MiniApp {
   final int day;
   final String name;
-  final String emoji;
+  final IconData icon; // 絵文字でなくMaterialアイコン＝端末によらず大きさが揃う
   final Color color;
   final WidgetBuilder builder;
-  const MiniApp(this.day, this.name, this.emoji, this.color, this.builder);
+  const MiniApp(this.day, this.name, this.icon, this.color, this.builder);
 }
 
 // 内蔵する全ミニアプリの一覧
 List<MiniApp> buildMiniApps() => [
-      MiniApp(66, 'カウンター', '🔢', const Color(0xFF6366F1), (_) => const CounterScreen()),
-      MiniApp(67, 'メモ帳', '📝', const Color(0xFFF59E0B), (_) => const NotesScreen()),
-      MiniApp(68, 'ToDo', '✅', const Color(0xFF10B981), (_) => const TodoScreen()),
-      MiniApp(69, '買い物リスト', '🛒', const Color(0xFFEF4444), (_) => const ShoppingScreen()),
-      MiniApp(70, '家計簿', '💰', const Color(0xFF0EA5E9), (_) => const KakeiboScreen()),
-      MiniApp(71, '体重記録', '⚖️', const Color(0xFF8B5CF6), (_) => const WeightScreen()),
-      MiniApp(72, '習慣トラッカー', '🔥', const Color(0xFFF97316), (_) => const HabitScreen()),
-      MiniApp(73, 'ストップウォッチ', '⏱️', const Color(0xFF14B8A6), (_) => const StopwatchScreen()),
-      MiniApp(74, 'ポモドーロ', '🍅', const Color(0xFFDC2626), (_) => const PomodoroScreen()),
-      MiniApp(75, 'BMI計算', '🩺', const Color(0xFF22C55E), (_) => const BmiScreen()),
-      MiniApp(76, '割り勘', '🧾', const Color(0xFF3B82F6), (_) => const WarikanScreen()),
-      MiniApp(77, 'チップ計算', '💳', const Color(0xFF06B6D4), (_) => const TipScreen()),
-      MiniApp(78, '単位変換', '📏', const Color(0xFF7C3AED), (_) => const UnitScreen()),
-      MiniApp(79, '為替計算', '💱', const Color(0xFF059669), (_) => const CurrencyScreen()),
-      MiniApp(80, 'パスワード生成', '🔑', const Color(0xFF475569), (_) => const PasswordScreen()),
-      MiniApp(81, 'QR表示', '🔳', const Color(0xFF111827), (_) => const QrScreen()),
-      MiniApp(82, 'カラーピッカー', '🎨', const Color(0xFFEC4899), (_) => const ColorScreen()),
-      MiniApp(83, 'おみくじ', '🎴', const Color(0xFFE11D48), (_) => const OmikujiScreen()),
-      MiniApp(84, 'サイコロ', '🎲', const Color(0xFF2563EB), (_) => const DiceScreen()),
-      MiniApp(85, '抽選・ガチャ', '🎁', const Color(0xFFD946EF), (_) => const GachaScreen()),
-      MiniApp(86, '名言表示', '💬', const Color(0xFF0891B2), (_) => const QuotesScreen()),
-      MiniApp(87, '単語帳', '🗂️', const Color(0xFF65A30D), (_) => const FlashcardScreen()),
-      MiniApp(88, '日記', '📔', const Color(0xFFB45309), (_) => const DiaryScreen()),
-      MiniApp(89, '多言語あいさつ', '👋', const Color(0xFF7C3AED), (_) => const GreetingScreen()),
-      MiniApp(90, 'ミニ電卓', '🧮', const Color(0xFF1F2937), (_) => const CalculatorScreen()),
+      MiniApp(66, 'カウンター', Icons.exposure_plus_1, const Color(0xFF6366F1), (_) => const CounterScreen()),
+      MiniApp(67, 'メモ帳', Icons.sticky_note_2, const Color(0xFFF59E0B), (_) => const NotesScreen()),
+      MiniApp(68, 'ToDo', Icons.checklist, const Color(0xFF10B981), (_) => const TodoScreen()),
+      MiniApp(69, '買い物リスト', Icons.shopping_cart, const Color(0xFFEF4444), (_) => const ShoppingScreen()),
+      MiniApp(70, '家計簿', Icons.account_balance_wallet, const Color(0xFF0EA5E9), (_) => const KakeiboScreen()),
+      MiniApp(71, '体重記録', Icons.monitor_weight, const Color(0xFF8B5CF6), (_) => const WeightScreen()),
+      MiniApp(72, '習慣トラッカー', Icons.local_fire_department, const Color(0xFFF97316), (_) => const HabitScreen()),
+      MiniApp(73, 'ストップウォッチ', Icons.timer, const Color(0xFF14B8A6), (_) => const StopwatchScreen()),
+      MiniApp(74, 'ポモドーロ', Icons.av_timer, const Color(0xFFDC2626), (_) => const PomodoroScreen()),
+      MiniApp(75, 'BMI計算', Icons.monitor_heart, const Color(0xFF22C55E), (_) => const BmiScreen()),
+      MiniApp(76, '割り勘', Icons.receipt_long, const Color(0xFF3B82F6), (_) => const WarikanScreen()),
+      MiniApp(77, 'チップ計算', Icons.payments, const Color(0xFF06B6D4), (_) => const TipScreen()),
+      MiniApp(78, '単位変換', Icons.straighten, const Color(0xFF7C3AED), (_) => const UnitScreen()),
+      MiniApp(79, '為替計算', Icons.currency_exchange, const Color(0xFF059669), (_) => const CurrencyScreen()),
+      MiniApp(80, 'パスワード生成', Icons.key, const Color(0xFF475569), (_) => const PasswordScreen()),
+      MiniApp(81, 'QR表示', Icons.qr_code_2, const Color(0xFF111827), (_) => const QrScreen()),
+      MiniApp(82, 'カラーピッカー', Icons.palette, const Color(0xFFEC4899), (_) => const ColorScreen()),
+      MiniApp(83, 'おみくじ', Icons.auto_awesome, const Color(0xFFE11D48), (_) => const OmikujiScreen()),
+      MiniApp(84, 'サイコロ', Icons.casino, const Color(0xFF2563EB), (_) => const DiceScreen()),
+      MiniApp(85, '抽選・ガチャ', Icons.card_giftcard, const Color(0xFFD946EF), (_) => const GachaScreen()),
+      MiniApp(86, '名言表示', Icons.format_quote, const Color(0xFF0891B2), (_) => const QuotesScreen()),
+      MiniApp(87, '単語帳', Icons.style, const Color(0xFF65A30D), (_) => const FlashcardScreen()),
+      MiniApp(88, '日記', Icons.menu_book, const Color(0xFFB45309), (_) => const DiaryScreen()),
+      MiniApp(89, '多言語あいさつ', Icons.waving_hand, const Color(0xFF7C3AED), (_) => const GreetingScreen()),
+      MiniApp(90, 'ミニ電卓', Icons.calculate, const Color(0xFF1F2937), (_) => const CalculatorScreen()),
     ];
 
 // ====================== ホーム画面 ======================
@@ -235,42 +270,50 @@ class _AppTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(16),
-          child: Container(
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(16),
-              boxShadow: const [
-                BoxShadow(color: Color(0x14000000), blurRadius: 8, offset: Offset(0, 3)),
-              ],
-            ),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Container(
-                  width: 54,
-                  height: 54,
-                  decoration: BoxDecoration(
-                    color: app.color,
-                    borderRadius: BorderRadius.circular(16),
+        // Positioned.fill で白カードをマス全体に広げる＝名前の行数に関係なく同じ大きさになる
+        Positioned.fill(
+          child: InkWell(
+            onTap: onTap,
+            borderRadius: BorderRadius.circular(16),
+            child: Container(
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(16),
+                boxShadow: const [
+                  BoxShadow(color: Color(0x14000000), blurRadius: 8, offset: Offset(0, 3)),
+                ],
+              ),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Container(
+                    width: 54,
+                    height: 54,
+                    decoration: BoxDecoration(
+                      color: app.color,
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    alignment: Alignment.center,
+                    // Materialアイコンは全アプリで同じ大きさにそろう（白色）
+                    child: Icon(app.icon, color: Colors.white, size: 28),
                   ),
-                  alignment: Alignment.center,
-                  child: Text(app.emoji, style: const TextStyle(fontSize: 26)),
-                ),
-                const SizedBox(height: 8),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 4),
-                  child: Text(
-                    app.name,
-                    textAlign: TextAlign.center,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+                  const SizedBox(height: 8),
+                  // 名前欄の高さも固定（2行ぶん）＝アイコンの位置も全タイルで同じになる
+                  SizedBox(
+                    height: 36,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 4),
+                      child: Text(
+                        app.name,
+                        textAlign: TextAlign.center,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, height: 1.2),
+                      ),
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
@@ -322,7 +365,7 @@ class _ManageHiddenPageState extends State<ManageHiddenPage> {
           return SwitchListTile(
             secondary: CircleAvatar(
               backgroundColor: app.color,
-              child: Text(app.emoji),
+              child: Icon(app.icon, color: Colors.white, size: 20),
             ),
             title: Text(app.name),
             subtitle: Text('Day ${app.day}'),
@@ -407,6 +450,20 @@ class _NotesScreenState extends State<NotesScreen> {
   final List<String> notes = [];
 
   @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final data = await Store.loadList('notes');
+    if (!mounted) return;
+    setState(() => notes.addAll(data.map((e) => e.toString())));
+  }
+
+  void _save() => Store.saveList('notes', notes);
+
+  @override
   void dispose() {
     controller.dispose();
     super.dispose();
@@ -419,6 +476,7 @@ class _NotesScreenState extends State<NotesScreen> {
       notes.insert(0, text);
       controller.clear();
     });
+    _save();
   }
 
   @override
@@ -451,7 +509,10 @@ class _NotesScreenState extends State<NotesScreen> {
                         title: Text(notes[i]),
                         trailing: IconButton(
                           icon: const Icon(Icons.delete_outline),
-                          onPressed: () => setState(() => notes.removeAt(i)),
+                          onPressed: () {
+                            setState(() => notes.removeAt(i));
+                            _save();
+                          },
                         ),
                       ),
                     ),
@@ -468,6 +529,10 @@ class TodoItem {
   String text;
   bool done;
   TodoItem(this.text, {this.done = false});
+
+  Map<String, dynamic> toJson() => {'text': text, 'done': done};
+  factory TodoItem.fromJson(Map<String, dynamic> j) =>
+      TodoItem(_str(j['text']), done: _bool(j['done']));
 }
 
 class TodoScreen extends StatefulWidget {
@@ -479,6 +544,25 @@ class TodoScreen extends StatefulWidget {
 class _TodoScreenState extends State<TodoScreen> {
   final controller = TextEditingController();
   final List<TodoItem> items = [];
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final data = await Store.loadList('todo');
+    if (!mounted) return;
+    final loaded = <TodoItem>[];
+    for (final e in data) {
+      final m = _asMap(e);
+      if (m != null) loaded.add(TodoItem.fromJson(m));
+    }
+    setState(() => items.addAll(loaded));
+  }
+
+  void _save() => Store.saveList('todo', items.map((e) => e.toJson()).toList());
 
   @override
   void dispose() {
@@ -493,6 +577,7 @@ class _TodoScreenState extends State<TodoScreen> {
       items.add(TodoItem(t));
       controller.clear();
     });
+    _save();
   }
 
   @override
@@ -527,10 +612,16 @@ class _TodoScreenState extends State<TodoScreen> {
                     color: items[i].done ? Colors.grey : null,
                   ),
                 ),
-                onChanged: (v) => setState(() => items[i].done = v ?? false),
+                onChanged: (v) {
+                  setState(() => items[i].done = v ?? false);
+                  _save();
+                },
                 secondary: IconButton(
                   icon: const Icon(Icons.delete_outline),
-                  onPressed: () => setState(() => items.removeAt(i)),
+                  onPressed: () {
+                    setState(() => items.removeAt(i));
+                    _save();
+                  },
                 ),
               ),
             ),
@@ -553,6 +644,25 @@ class _ShoppingScreenState extends State<ShoppingScreen> {
   final List<TodoItem> items = [];
 
   @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final data = await Store.loadList('shopping');
+    if (!mounted) return;
+    final loaded = <TodoItem>[];
+    for (final e in data) {
+      final m = _asMap(e);
+      if (m != null) loaded.add(TodoItem.fromJson(m));
+    }
+    setState(() => items.addAll(loaded));
+  }
+
+  void _save() => Store.saveList('shopping', items.map((e) => e.toJson()).toList());
+
+  @override
   void dispose() {
     controller.dispose();
     super.dispose();
@@ -565,6 +675,7 @@ class _ShoppingScreenState extends State<ShoppingScreen> {
       items.add(TodoItem(t));
       controller.clear();
     });
+    _save();
   }
 
   @override
@@ -596,10 +707,16 @@ class _ShoppingScreenState extends State<ShoppingScreen> {
                     style: TextStyle(
                       decoration: items[i].done ? TextDecoration.lineThrough : null,
                     )),
-                onChanged: (v) => setState(() => items[i].done = v ?? false),
+                onChanged: (v) {
+                  setState(() => items[i].done = v ?? false);
+                  _save();
+                },
                 secondary: IconButton(
                   icon: const Icon(Icons.delete_outline),
-                  onPressed: () => setState(() => items.removeAt(i)),
+                  onPressed: () {
+                    setState(() => items.removeAt(i));
+                    _save();
+                  },
                 ),
               ),
             ),
@@ -611,6 +728,17 @@ class _ShoppingScreenState extends State<ShoppingScreen> {
 }
 
 // ====================== 70 家計簿 ======================
+// 家計簿の1件（日付・項目・金額）。金額は収入が＋、支出が－。
+class KakeiboEntry {
+  String date; // 'yyyy/MM/dd'
+  String label;
+  int amount;
+  KakeiboEntry(this.date, this.label, this.amount);
+  Map<String, dynamic> toJson() => {'date': date, 'label': label, 'amount': amount};
+  factory KakeiboEntry.fromJson(Map<String, dynamic> j) =>
+      KakeiboEntry(_str(j['date']), _str(j['label']), _int(j['amount']));
+}
+
 class KakeiboScreen extends StatefulWidget {
   const KakeiboScreen({super.key});
   @override
@@ -620,7 +748,31 @@ class KakeiboScreen extends StatefulWidget {
 class _KakeiboScreenState extends State<KakeiboScreen> {
   final labelCtrl = TextEditingController();
   final amountCtrl = TextEditingController();
-  final List<MapEntry<String, int>> entries = []; // 金額：収入は＋、支出は－
+  final List<KakeiboEntry> entries = []; // 新しい順に保持
+  DateTime entryDate = DateTime.now(); // これから記入する日付（初期は今日）
+  late DateTime month; // 表示中の月
+
+  @override
+  void initState() {
+    super.initState();
+    final now = DateTime.now();
+    month = DateTime(now.year, now.month);
+    _load();
+  }
+
+  Future<void> _load() async {
+    final data = await Store.loadList('kakeibo');
+    if (!mounted) return;
+    final loaded = <KakeiboEntry>[];
+    for (final e in data) {
+      final m = _asMap(e);
+      if (m == null) continue;
+      loaded.add(KakeiboEntry.fromJson(m));
+    }
+    setState(() => entries.addAll(loaded));
+  }
+
+  void _save() => Store.saveList('kakeibo', entries.map((e) => e.toJson()).toList());
 
   @override
   void dispose() {
@@ -629,33 +781,110 @@ class _KakeiboScreenState extends State<KakeiboScreen> {
     super.dispose();
   }
 
+  String _ym(DateTime d) => '${d.year}/${d.month.toString().padLeft(2, '0')}';
+  String _ymd(DateTime d) =>
+      '${d.year}/${d.month.toString().padLeft(2, '0')}/${d.day.toString().padLeft(2, '0')}';
+
   void add(bool income) {
     final label = labelCtrl.text.trim();
     final amount = int.tryParse(amountCtrl.text.trim());
     if (label.isEmpty || amount == null || amount <= 0) return;
     setState(() {
-      entries.insert(0, MapEntry(label, income ? amount : -amount));
+      entries.insert(0, KakeiboEntry(_ymd(entryDate), label, income ? amount : -amount));
       labelCtrl.clear();
       amountCtrl.clear();
     });
+    _save();
+  }
+
+  void removeAt(int index) {
+    setState(() => entries.removeAt(index));
+    _save();
+  }
+
+  Future<void> pickDate() async {
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: entryDate,
+      firstDate: DateTime(2020),
+      lastDate: DateTime(2035, 12, 31),
+    );
+    if (!mounted) return; // ピッカー表示中に画面が閉じられたら何もしない
+    if (picked != null) setState(() => entryDate = picked);
+  }
+
+  void changeMonth(int delta) {
+    setState(() => month = DateTime(month.year, month.month + delta));
   }
 
   @override
   Widget build(BuildContext context) {
-    final balance = entries.fold<int>(0, (sum, e) => sum + e.value);
+    final ym = _ym(month);
+    // 表示中の月の記入だけ取り出す（元のentries上の位置も覚えておく＝削除に使う）
+    final monthItems = <MapEntry<int, KakeiboEntry>>[];
+    for (var i = 0; i < entries.length; i++) {
+      if (entries[i].date.startsWith('$ym/')) monthItems.add(MapEntry(i, entries[i]));
+    }
+    var income = 0, expense = 0;
+    for (final mi in monthItems) {
+      if (mi.value.amount >= 0) {
+        income += mi.value.amount;
+      } else {
+        expense += -mi.value.amount;
+      }
+    }
+    final balance = income - expense;
+
     return AppScaffold(
       title: '家計簿',
       child: Column(
         children: [
-          Text('残高: $balance 円',
-              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
-          const SizedBox(height: 8),
-          TextField(controller: labelCtrl, decoration: const InputDecoration(hintText: '項目（例: 食費）', border: OutlineInputBorder())),
+          // 月の切り替え
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              IconButton(icon: const Icon(Icons.chevron_left), onPressed: () => changeMonth(-1)),
+              Text(ym, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+              IconButton(icon: const Icon(Icons.chevron_right), onPressed: () => changeMonth(1)),
+            ],
+          ),
+          // 月の収支サマリー
+          Card(
+            color: const Color(0xFFF9FAFB),
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  _summary('収入', income, Colors.green),
+                  _summary('支出', expense, Colors.red),
+                  _summary('収支', balance, balance >= 0 ? Colors.blue : Colors.red),
+                ],
+              ),
+            ),
+          ),
           const SizedBox(height: 8),
           TextField(
-            controller: amountCtrl,
-            keyboardType: TextInputType.number,
-            decoration: const InputDecoration(hintText: '金額', border: OutlineInputBorder()),
+            controller: labelCtrl,
+            decoration: const InputDecoration(hintText: '項目（例: 食費）', border: OutlineInputBorder()),
+          ),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              Expanded(
+                child: TextField(
+                  controller: amountCtrl,
+                  keyboardType: TextInputType.number,
+                  decoration: const InputDecoration(hintText: '金額', border: OutlineInputBorder()),
+                ),
+              ),
+              const SizedBox(width: 8),
+              OutlinedButton.icon(
+                onPressed: pickDate,
+                icon: const Icon(Icons.event, size: 18),
+                label: Text(_ymd(entryDate)),
+              ),
+            ],
           ),
           const SizedBox(height: 8),
           Row(
@@ -667,21 +896,46 @@ class _KakeiboScreenState extends State<KakeiboScreen> {
           ),
           const SizedBox(height: 12),
           Expanded(
-            child: ListView.builder(
-              itemCount: entries.length,
-              itemBuilder: (_, i) {
-                final e = entries[i];
-                final plus = e.value >= 0;
-                return ListTile(
-                  title: Text(e.key),
-                  trailing: Text('${plus ? '+' : ''}${e.value} 円',
-                      style: TextStyle(color: plus ? Colors.green : Colors.red, fontWeight: FontWeight.bold)),
-                );
-              },
-            ),
+            child: monthItems.isEmpty
+                ? const Center(child: Text('この月の記録はありません'))
+                : ListView.builder(
+                    itemCount: monthItems.length,
+                    itemBuilder: (_, i) {
+                      final idx = monthItems[i].key;
+                      final e = monthItems[i].value;
+                      final plus = e.amount >= 0;
+                      return ListTile(
+                        dense: true,
+                        title: Text(e.label),
+                        subtitle: Text(e.date),
+                        trailing: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text('${plus ? '+' : ''}${e.amount} 円',
+                                style: TextStyle(
+                                    color: plus ? Colors.green : Colors.red,
+                                    fontWeight: FontWeight.bold)),
+                            IconButton(
+                              icon: const Icon(Icons.delete_outline),
+                              onPressed: () => removeAt(idx),
+                            ),
+                          ],
+                        ),
+                      );
+                    },
+                  ),
           ),
         ],
       ),
+    );
+  }
+
+  Widget _summary(String label, int value, Color color) {
+    return Column(
+      children: [
+        Text(label, style: const TextStyle(fontSize: 12, color: Color(0xFF6B7280))),
+        Text('$value', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: color)),
+      ],
     );
   }
 }
@@ -695,7 +949,31 @@ class WeightScreen extends StatefulWidget {
 
 class _WeightScreenState extends State<WeightScreen> {
   final ctrl = TextEditingController();
-  final List<double> weights = [];
+  // 古い順（追加順）で保持。MapEntry(日付, 体重)
+  final List<MapEntry<String, double>> entries = [];
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final data = await Store.loadList('weight');
+    if (!mounted) return;
+    final loaded = <MapEntry<String, double>>[];
+    for (final e in data) {
+      final m = _asMap(e);
+      if (m == null) continue;
+      final w = _dbl(m['weight']);
+      if (!w.isFinite || w <= 0) continue; // 壊れた/異常な体重は読み飛ばす
+      loaded.add(MapEntry(_str(m['date']), w));
+    }
+    setState(() => entries.addAll(loaded));
+  }
+
+  void _save() => Store.saveList(
+      'weight', entries.map((e) => {'date': e.key, 'weight': e.value}).toList());
 
   @override
   void dispose() {
@@ -705,16 +983,27 @@ class _WeightScreenState extends State<WeightScreen> {
 
   void add() {
     final w = double.tryParse(ctrl.text.trim());
-    if (w == null || w <= 0) return;
+    // 'NaN' や 'Infinity' は tryParse が通してしまうので、有限値かを確認する
+    if (w == null || !w.isFinite || w <= 0) return;
+    final now = DateTime.now();
+    final date = '${now.year}/${now.month}/${now.day}';
     setState(() {
-      weights.insert(0, w);
+      entries.add(MapEntry(date, w));
       ctrl.clear();
     });
+    _save();
+  }
+
+  void removeAt(int idx) {
+    setState(() => entries.removeAt(idx));
+    _save();
   }
 
   @override
   Widget build(BuildContext context) {
-    final latest = weights.isNotEmpty ? weights.first : null;
+    final latest = entries.isNotEmpty ? entries.last.value : null;
+    final weights = entries.map((e) => e.value).toList(); // 古い→新しい
+
     return AppScaffold(
       title: '体重記録',
       child: Column(
@@ -737,18 +1026,117 @@ class _WeightScreenState extends State<WeightScreen> {
             ],
           ),
           const SizedBox(height: 12),
+          // 推移グラフ（自前描画）
+          Container(
+            height: 160,
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: const Color(0xFFF9FAFB),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: entries.isEmpty
+                ? const Center(child: Text('記録するとグラフが出ます'))
+                : CustomPaint(painter: _LineChartPainter(weights), size: Size.infinite),
+          ),
+          const SizedBox(height: 12),
           Expanded(
             child: ListView.builder(
-              itemCount: weights.length,
-              itemBuilder: (_, i) => ListTile(
-                leading: Text('${weights.length - i}'),
-                title: Text('${weights[i]} kg'),
-              ),
+              itemCount: entries.length,
+              itemBuilder: (_, i) {
+                final idx = entries.length - 1 - i; // 新しい順に表示
+                final e = entries[idx];
+                return ListTile(
+                  dense: true,
+                  title: Text('${e.value} kg'),
+                  subtitle: Text(e.key),
+                  trailing: IconButton(
+                    icon: const Icon(Icons.delete_outline),
+                    onPressed: () => removeAt(idx),
+                  ),
+                );
+              },
             ),
           ),
         ],
       ),
     );
+  }
+}
+
+// 折れ線グラフを描く（体重推移用・追加パッケージなし）
+class _LineChartPainter extends CustomPainter {
+  final List<double> values; // 古い→新しい
+  _LineChartPainter(this.values);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (values.isEmpty) return;
+    if (values.any((v) => !v.isFinite)) return; // 異常値があれば描かない
+    const padL = 36.0, padR = 10.0, padV = 14.0;
+    final w = size.width - padL - padR;
+    final h = size.height - padV * 2;
+    if (w <= 0 || h <= 0) return; // 極小サイズでは描かない
+    final minV = values.reduce(min);
+    final maxV = values.reduce(max);
+    final range = (maxV - minV).abs() < 1e-9 ? 1.0 : (maxV - minV);
+
+    Offset pointAt(int i) {
+      final x = values.length == 1 ? padL + w / 2 : padL + w * i / (values.length - 1);
+      final y = padV + h * (1 - (values[i] - minV) / range);
+      return Offset(x, y);
+    }
+
+    // 軸（薄いグレー）
+    final axis = Paint()
+      ..color = const Color(0xFFD1D5DB)
+      ..strokeWidth = 1;
+    canvas.drawLine(Offset(padL, padV), Offset(padL, padV + h), axis);
+    canvas.drawLine(Offset(padL, padV + h), Offset(padL + w, padV + h), axis);
+
+    // 折れ線
+    final line = Paint()
+      ..color = const Color(0xFF8B5CF6)
+      ..strokeWidth = 2.5
+      ..style = PaintingStyle.stroke
+      ..strokeJoin = StrokeJoin.round;
+    final path = Path();
+    for (var i = 0; i < values.length; i++) {
+      final p = pointAt(i);
+      if (i == 0) {
+        path.moveTo(p.dx, p.dy);
+      } else {
+        path.lineTo(p.dx, p.dy);
+      }
+    }
+    canvas.drawPath(path, line);
+
+    // 点
+    final dot = Paint()..color = const Color(0xFF8B5CF6);
+    for (var i = 0; i < values.length; i++) {
+      canvas.drawCircle(pointAt(i), 3, dot);
+    }
+
+    // 最大・最小の目盛りラベル
+    void label(String text, double y) {
+      final tp = TextPainter(
+        text: TextSpan(text: text, style: const TextStyle(color: Color(0xFF6B7280), fontSize: 10)),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      tp.paint(canvas, Offset(0, y - tp.height / 2));
+    }
+
+    label(maxV.toStringAsFixed(1), padV);
+    label(minV.toStringAsFixed(1), padV + h);
+  }
+
+  @override
+  bool shouldRepaint(covariant _LineChartPainter old) {
+    // 値が変わったときだけ描き直す（中身を1つずつ比較）
+    if (old.values.length != values.length) return true;
+    for (var i = 0; i < values.length; i++) {
+      if (old.values[i] != values[i]) return true;
+    }
+    return false;
   }
 }
 
@@ -764,6 +1152,25 @@ class _HabitScreenState extends State<HabitScreen> {
   final List<TodoItem> habits = [];
 
   @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final data = await Store.loadList('habit');
+    if (!mounted) return;
+    final loaded = <TodoItem>[];
+    for (final e in data) {
+      final m = _asMap(e);
+      if (m != null) loaded.add(TodoItem.fromJson(m));
+    }
+    setState(() => habits.addAll(loaded));
+  }
+
+  void _save() => Store.saveList('habit', habits.map((e) => e.toJson()).toList());
+
+  @override
   void dispose() {
     ctrl.dispose();
     super.dispose();
@@ -776,6 +1183,7 @@ class _HabitScreenState extends State<HabitScreen> {
       habits.add(TodoItem(t));
       ctrl.clear();
     });
+    _save();
   }
 
   @override
@@ -807,7 +1215,10 @@ class _HabitScreenState extends State<HabitScreen> {
                   title: Text(habits[i].text),
                   trailing: Switch(
                     value: habits[i].done,
-                    onChanged: (v) => setState(() => habits[i].done = v),
+                    onChanged: (v) {
+                      setState(() => habits[i].done = v);
+                      _save();
+                    },
                   ),
                 ),
               ),
@@ -1049,7 +1460,8 @@ class _WarikanScreenState extends State<WarikanScreen> {
     }
     final each = (total / people).ceil();
     final diff = each * people - total;
-    setState(() => result = '1人あたり $each 円' + (diff > 0 ? '（$diff 円多め）' : ''));
+    final extra = diff > 0 ? '（$diff 円多め）' : '';
+    setState(() => result = '1人あたり $each 円$extra');
   }
 
   @override
@@ -1599,6 +2011,27 @@ class _DiaryScreenState extends State<DiaryScreen> {
   final List<MapEntry<String, String>> entries = [];
 
   @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final data = await Store.loadList('diary');
+    if (!mounted) return;
+    final loaded = <MapEntry<String, String>>[];
+    for (final e in data) {
+      final m = _asMap(e);
+      if (m == null) continue;
+      loaded.add(MapEntry(_str(m['date']), _str(m['text'])));
+    }
+    setState(() => entries.addAll(loaded));
+  }
+
+  void _persist() => Store.saveList(
+      'diary', entries.map((e) => {'date': e.key, 'text': e.value}).toList());
+
+  @override
   void dispose() {
     ctrl.dispose();
     super.dispose();
@@ -1613,6 +2046,7 @@ class _DiaryScreenState extends State<DiaryScreen> {
       entries.insert(0, MapEntry(date, text));
       ctrl.clear();
     });
+    _persist();
   }
 
   @override

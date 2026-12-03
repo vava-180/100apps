@@ -17,8 +17,20 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  # 解析ルール（flutter create が参照する推奨lint）
+  flutter_lints: ^5.0.0
+  # 自作アイコンを端末のアプリアイコンに設定するツール
+  flutter_launcher_icons: ^0.14.1
 
 flutter:
   uses-material-design: true
   assets:
     - assets/icon.png
+
+# アプリアイコン（assets/icon.png をランチャーアイコンにする）
+flutter_launcher_icons:
+  android: true
+  image_path: "assets/icon.png"
+  min_sdk_android: 21
+  adaptive_icon_background: "#4F46E5"
+  adaptive_icon_foreground: "assets/icon.png"
